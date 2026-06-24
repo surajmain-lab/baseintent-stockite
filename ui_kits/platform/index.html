@@ -1,0 +1,79 @@
+<!-- @dsCard group="Platform" viewport="1280x820" -->
+<!-- @startingPoint section="Welfin Platform" subtitle="Full agentic research platform — desk, signals, briefs, analyst console" viewport="1280x820" -->
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Welfin — Platform</title>
+<link rel="stylesheet" href="../../styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg-app); color: var(--text-primary); font-family: var(--font-body); overflow: hidden; }
+  #root { height: 100vh; }
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--space-7); border-radius: 4px; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="Shell.jsx"></script>
+<script type="text/babel" src="ResearchDesk.jsx"></script>
+<script type="text/babel" src="SignalsFeed.jsx"></script>
+<script type="text/babel" src="Brief.jsx"></script>
+<script type="text/babel" src="AgentConsole.jsx"></script>
+<script type="text/babel">
+  const { Button, Input } = window.WelfinDesignSystem_9eedb6;
+
+  function Login({ onEnter }) {
+    return (
+      <div style={{ position: 'relative', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <img src="../../assets/landscape-dawn.webp" alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5 }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,7,8,0.55), rgba(7,7,8,0.92))' }} />
+        <div style={{ position: 'relative', width: 380, background: 'var(--glass-bg)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid var(--border-structural)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shimmer)', padding: 32 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
+            <span style={{ width: 28, height: 30 }}><img src="../../assets/welfin-mark.svg" alt="" style={{ width: '100%', height: '100%' }} /></span>
+            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 520, fontSize: 24, letterSpacing: '-0.03em' }}>Welfin</span>
+          </div>
+          <h1 style={{ margin: '0 0 6px', fontFamily: 'var(--font-display)', fontWeight: 520, fontSize: 26, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>Your desk is waiting</h1>
+          <p style={{ margin: '0 0 24px', fontFamily: 'var(--font-body)', fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.5 }}>Sign in and your analysts will brief you on what moved overnight.</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <Input icon="mail" placeholder="you@fund.com" full style={{ height: 40 }} />
+            <Input icon="lock" type="password" placeholder="Passphrase" full style={{ height: 40 }} />
+            <Button variant="primary" full icon="bolt" onClick={onEnter} style={{ height: 40, marginTop: 6 }}>Enter the desk</Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  function App() {
+    const [authed, setAuthed] = React.useState(false);
+    const [screen, setScreen] = React.useState('desk');
+    if (!authed) return <Login onEnter={() => setAuthed(true)} />;
+    const Screen = {
+      desk: window.ResearchDesk,
+      signals: window.SignalsFeed,
+      reports: window.Brief,
+      analysts: window.AgentConsole,
+      theses: window.SignalsFeed,
+      portfolios: window.ResearchDesk,
+    }[screen];
+    return (
+      <window.Shell active={screen} onNavigate={setScreen}>
+        <Screen />
+      </window.Shell>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

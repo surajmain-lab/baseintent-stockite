@@ -1,0 +1,5 @@
+/* Welfin webfonts — Manrope (display) + Inter (body & data).
+   Both are Google Fonts; Manrope is a variable font so the custom 520 display
+   weight is served within its 200–800 range. If you have licensed binaries,
+   replace these @import lines with local @font-face rules. */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;520;600;700&family=Inter:wght@400;500;600&display=swap');

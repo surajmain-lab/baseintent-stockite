@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Pulls in the repo-root design-system token manifest (Welfin / "Cinematic
+   Precision"), which itself chains into tokens/{fonts,colors,typography,
+   spacing,effects}.css via its own relative imports. Nothing is duplicated
+   here — this file is the only consumer of the original token files. */
+@import url("../../../styles.css");
+
+/* Alias a small, intentional subset of design tokens into Tailwind's theme
+   so page-composition utilities (bg-violet, text-text-secondary, rounded-card,
+   gap-gutter, ...) are available. Ported components under components/ds/*
+   keep using the raw var(--token) inline styles verbatim — these aliases are
+   for new page-composition layout only, never to reimplement a component's
+   internals. Font-family tokens are intentionally NOT aliased here: the
+   source tokens are already named --font-display/--font-body/--font-data,
+   which collides with Tailwind v4's required --font-* theme namespace
+   (a --font-display: var(--font-display) alias would be self-referential);
+   use the raw CSS variables directly via style={{ fontFamily: 'var(--font-display)' }}
+   instead, exactly as the ported components already do. */
+@theme {
+  --color-bg-app: var(--bg-app);
+  --color-surface-card: var(--surface-card);
+  --color-surface-card-alt: var(--surface-card-alt);
+  --color-surface-raised: var(--surface-raised);
+  --color-violet: var(--violet);
+  --color-violet-bright: var(--violet-bright);
+  --color-violet-soft: var(--violet-soft);
+  --color-cyan: var(--cyan);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-meta: var(--text-meta);
+  --color-border-card: var(--border-card);
+  --color-border-divider: var(--border-divider);
+  --color-border-structural: var(--border-structural);
+
+  --spacing-gutter: var(--gutter);
+  --spacing-safe: var(--margin-safe);
+
+  --radius-card: var(--radius-md);
+  --radius-control: var(--radius-sm);
+}
+
+/* Hoisted once here instead of being injected per-instance by every
+   <StatusDot pulse /> render (the original component re-injects this same
+   <style> tag on each instance) — visually identical, avoids dozens of
+   duplicate style tags once StatusDot appears repeatedly on a page. */
+@keyframes welfin-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+/* Material Symbols Outlined sizing — copied verbatim from the imported
+   ui_kits/platform/index.html so inline icon glyphs render at the same
+   optical size/weight everywhere components use
+   <span className="material-symbols-outlined">icon_name</span>. */
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}

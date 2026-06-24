@@ -1,0 +1,72 @@
+/* Welfin — "Cinematic Precision" color system.
+   A Deep Space spectrum: hierarchy comes from subtle hex shifts and thin
+   outlines, never heavy shadow. Accents are reserved for status, active
+   states, and data viz. */
+:root {
+  /* ---- Base canvas (darkest → lightest tonal layers) ---- */
+  --space-0: #070708;   /* global background */
+  --space-1: #0e0e0f;   /* lowest container */
+  --space-2: #101112;   /* primary panel / card */
+  --space-3: #151617;   /* alternate panel, hover surface */
+  --space-4: #191a1c;   /* raised segment / modal */
+  --space-5: #201f21;   /* surface container */
+  --space-6: #2a2a2b;   /* high container */
+  --space-7: #353436;   /* highest container, scrollbar */
+
+  /* ---- Borders & outlines (low-contrast structure) ---- */
+  --border-internal: #1b1c1e;   /* 1px dividers inside components */
+  --border-structural: #232426; /* primary panel borders */
+  --outline-variant: #454655;   /* stronger outline, inputs */
+  --outline: #8f8fa1;           /* faint labels / axis text */
+
+  /* ---- Text ---- */
+  --fg-1: #e5e2e3;   /* on-surface, primary text */
+  --fg-2: #c6c5d8;   /* on-surface-variant, secondary text */
+  --fg-3: #9a9da3;   /* tertiary / metadata */
+  --fg-4: #8f8fa1;   /* muted, axis, placeholders */
+
+  /* ---- Accent ramps ---- */
+  /* Violet — the single interactive accent (buttons, focus, active) */
+  --violet: #5e6bff;
+  --violet-bright: #7a85ff;
+  --violet-soft: #bec2ff;
+  --violet-deep: #1f2bc8;
+  --on-violet: #f0f1f2;
+
+  /* Cyan — secondary / "active" & positive status, data line 1 */
+  --cyan: #50d8e9;
+  --cyan-soft: #92f1ff;
+  --cyan-deep: #00b1c2;
+
+  /* Amber — caution / high-attention, data line 3 */
+  --amber: #ffb689;
+  --amber-deep: #e0731d;
+
+  /* Red — critical / negative */
+  --red: #ffb4ab;
+  --red-deep: #93000a;
+  --on-red: #ffdad6;
+
+  /* ---- Semantic aliases ---- */
+  --bg-app: var(--space-0);
+  --surface-card: var(--space-2);
+  --surface-card-alt: var(--space-3);
+  --surface-raised: var(--space-4);
+  --surface-sunken: var(--space-0);
+
+  --text-primary: var(--fg-1);
+  --text-secondary: var(--fg-2);
+  --text-muted: var(--fg-4);
+  --text-meta: var(--fg-3);
+
+  --accent: var(--violet);
+  --accent-hover: var(--violet-bright);
+  --focus-ring: rgba(94, 107, 255, 0.2);
+
+  --status-active: var(--cyan);     /* online / positive / live */
+  --status-caution: var(--amber-deep);
+  --status-critical: var(--red);
+
+  --border-card: var(--border-structural);
+  --border-divider: var(--border-internal);
+}

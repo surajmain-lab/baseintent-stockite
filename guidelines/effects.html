@@ -1,0 +1,24 @@
+<!-- @dsCard group="Spacing" viewport="700x190" name="Elevation & glass" subtitle="Tonal depth, 1px shimmer edge, 20px glass blur, status glow" -->
+<!DOCTYPE html><html class="dark"><head><meta charset="utf-8"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+ body{margin:0;background:var(--bg-app);font-family:var(--font-body);padding:24px;color:var(--text-primary)}
+ .row{display:flex;gap:18px;align-items:stretch}
+ .panel{flex:1;border-radius:var(--radius-md);padding:14px;font-family:var(--font-data);font-size:11px;color:var(--text-meta)}
+ .lbl{display:block;color:var(--text-secondary);font-family:var(--font-body);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+ .dots{display:flex;gap:14px;align-items:center}
+ .dot{width:6px;height:6px;border-radius:50%}
+</style></head><body>
+<div class="row">
+ <div class="panel" style="background:var(--surface-card);border:1px solid var(--border-structural);box-shadow:var(--shimmer)"><span class="lbl">Shimmer edge</span>inset 0 1px white/10</div>
+ <div class="panel welfin-glass"><span class="lbl">Glass overlay</span>blur 20px · 80% opacity</div>
+ <div class="panel" style="background:var(--surface-card);border:1px solid var(--border-structural)">
+   <span class="lbl">Status glow</span>
+   <div class="dots">
+     <span class="dot" style="background:var(--cyan);box-shadow:var(--glow-active)"></span>active
+     <span class="dot" style="background:var(--amber-deep);box-shadow:var(--glow-caution)"></span>caution
+     <span class="dot" style="background:var(--red);box-shadow:var(--glow-critical)"></span>critical
+   </div>
+ </div>
+</div>
+</body></html>

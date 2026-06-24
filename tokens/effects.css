@@ -1,0 +1,46 @@
+/* Welfin elevation, glass & motion.
+   Depth is tonal, not shadowed: higher elevation = lighter hex. A 1px top
+   "shimmer" (10% white) simulates a light source hitting a physical edge.
+   Glass surfaces float with a 20px blur over the panel color at ~80% opacity. */
+:root {
+  /* Inner-glow shimmer on high-priority cards */
+  --shimmer: inset 0 1px 0 0 rgba(255, 255, 255, 0.10); /* @kind shadow */
+  --shimmer-soft: inset 0 1px 0 0 rgba(255, 255, 255, 0.05); /* @kind shadow */
+
+  /* Glass overlay (menus, modals, headers) */
+  --glass-blur: 20px;
+  --glass-bg: rgba(20, 21, 23, 0.8);
+  --header-bg: rgba(7, 7, 8, 0.8);
+  --header-blur: 8px;
+
+  /* Focus glow — 2px outer ring at 20% accent */
+  --focus-glow: 0 0 0 2px rgba(94, 107, 255, 0.2);
+
+  /* Status indicator glow (6px dots) */
+  --glow-active: 0 0 4px rgba(80, 216, 233, 0.5);
+  --glow-caution: 0 0 4px rgba(224, 115, 29, 0.5);
+  --glow-critical: 0 0 4px rgba(255, 180, 171, 0.5);
+
+  /* Heavy drop only for sticky action bars over scroll */
+  --shadow-overlay: 0 -4px 20px rgba(0, 0, 0, 0.5);
+
+  /* Standard transition */
+  --transition: 150ms ease; /* @kind other */
+
+  /* 40px technical grid background (telemetry / hero canvases) */
+  --grid-line: #1b1c1e; /* @kind color */
+}
+
+/* Reusable surface treatments */
+.welfin-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--border-internal);
+}
+.welfin-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

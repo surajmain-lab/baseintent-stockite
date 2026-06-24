@@ -1,0 +1,28 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Text & borders" subtitle="Four text tiers + two structural border weights on dark" -->
+<!DOCTYPE html><html class="dark"><head><meta charset="utf-8"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+ body{margin:0;background:var(--bg-app);font-family:var(--font-body);padding:20px}
+ .wrap{display:flex;gap:32px}
+ .stack{display:flex;flex-direction:column;gap:10px}
+ .t{font-size:15px}
+ .meta{font-family:var(--font-data);font-size:10px;color:var(--text-meta);margin-left:8px}
+ .bbox{display:flex;gap:12px;align-items:center}
+ .bd{width:120px;height:40px;border-radius:var(--radius-sm);background:var(--surface-card)}
+ .cap{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+</style></head><body>
+<div class="wrap">
+ <div class="stack">
+  <div class="t" style="color:var(--text-primary)">Primary text<span class="meta">--text-primary</span></div>
+  <div class="t" style="color:var(--text-secondary)">Secondary text<span class="meta">--text-secondary</span></div>
+  <div class="t" style="color:var(--text-meta)">Metadata<span class="meta">--text-meta</span></div>
+  <div class="t" style="color:var(--text-muted)">Muted / axis<span class="meta">--text-muted</span></div>
+ </div>
+ <div class="stack">
+  <span class="cap">Borders</span>
+  <div class="bbox"><div class="bd" style="border:1px solid var(--border-internal)"></div><span class="meta">internal #1b1c1e</span></div>
+  <div class="bbox"><div class="bd" style="border:1px solid var(--border-structural)"></div><span class="meta">structural #232426</span></div>
+  <div class="bbox"><div class="bd" style="border:1px solid var(--outline-variant)"></div><span class="meta">outline-variant #454655</span></div>
+ </div>
+</div>
+</body></html>

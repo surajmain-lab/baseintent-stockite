@@ -1,0 +1,27 @@
+/* Welfin spacing & shape.
+   4px base rhythm. Spacious outer grid (20px gutter) with tight internal
+   component padding (8–12px) for the dense-but-calm feel. Soft-mechanical
+   corners — tight, never playful. */
+:root {
+  --space-base: 4px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --gutter: 20px;        /* grid gutter */
+  --margin-safe: 32px;   /* page edge safe margin */
+
+  /* Corner radii — soft-mechanical */
+  --radius-xs: 2px;   /* chips, tiny widgets */
+  --radius-sm: 4px;   /* buttons, inputs, default */
+  --radius-md: 8px;   /* cards, panels */
+  --radius-lg: 12px;  /* large surfaces */
+  --radius-full: 9999px;
+
+  /* Density: standard interactive heights */
+  --control-h: 32px;  /* buttons, inputs, segmented controls */
+  --row-h: 40px;      /* table / list rows */
+  --row-h-tight: 32px;
+}

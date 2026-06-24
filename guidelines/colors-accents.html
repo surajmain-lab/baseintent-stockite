@@ -1,0 +1,19 @@
+<!-- @dsCard group="Colors" viewport="700x180" name="Accents" subtitle="Violet is the only interactive accent; cyan/amber/red signal status" -->
+<!DOCTYPE html><html class="dark"><head><meta charset="utf-8"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+ body{margin:0;background:var(--bg-app);font-family:var(--font-body);padding:20px;color:var(--text-primary)}
+ .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+ .col{display:flex;flex-direction:column;gap:6px}
+ .ramp{display:flex;height:64px;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border-internal)}
+ .ramp>div{flex:1}
+ .name{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+ .hex{font-family:var(--font-data);font-size:10px;color:var(--text-meta)}
+</style></head><body>
+<div class="grid">
+ <div class="col"><div class="ramp"><div style="background:var(--violet-soft)"></div><div style="background:var(--violet)"></div><div style="background:var(--violet-deep)"></div></div><span class="name">Violet · interactive</span><span class="hex">#5e6bff core</span></div>
+ <div class="col"><div class="ramp"><div style="background:var(--cyan-soft)"></div><div style="background:var(--cyan)"></div><div style="background:var(--cyan-deep)"></div></div><span class="name">Cyan · active/positive</span><span class="hex">#50d8e9</span></div>
+ <div class="col"><div class="ramp"><div style="background:var(--amber)"></div><div style="background:var(--amber-deep)"></div></div><span class="name">Amber · caution</span><span class="hex">#e0731d</span></div>
+ <div class="col"><div class="ramp"><div style="background:var(--red)"></div><div style="background:var(--red-deep)"></div></div><span class="name">Red · critical</span><span class="hex">#ffb4ab</span></div>
+</div>
+</body></html>
